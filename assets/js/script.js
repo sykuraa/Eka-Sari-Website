@@ -63,6 +63,52 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
+    // Isi form berbeda per keperluan
+    const purposeConfig = {
+        'Tanya Harga & Ongkir': { key: 'tanya', title: 'Tanya Harga & Ongkir', nameLabel: 'Nama Anda' },
+        'Pesan Kerupuk': { key: 'pesan', title: 'Detail Pemesanan WhatsApp', nameLabel: 'Nama Pemesan' },
+        'Grosir / Warung': { key: 'grosir', title: 'Pasokan Grosir / Warung', nameLabel: 'Nama Kontak / Pemilik' }
+    };
+
+    const applyPurpose = () => {
+        if (!faqOrderForm) {
+            return;
+        }
+        const checked = faqOrderForm.querySelector('input[name="keperluan"]:checked');
+        const config = purposeConfig[checked ? checked.value : 'Pesan Kerupuk'] || purposeConfig['Pesan Kerupuk'];
+
+        faqOrderForm.querySelectorAll('[data-show-for]').forEach((section) => {
+            const show = section.getAttribute('data-show-for') === config.key;
+            section.classList.toggle('grid-rows-[1fr]', show);
+            section.classList.toggle('grid-rows-[0fr]', !show);
+            section.classList.toggle('opacity-100', show);
+            section.classList.toggle('opacity-0', !show);
+            section.classList.toggle('!-mt-4', !show);
+            section.toggleAttribute('inert', !show);
+            section.setAttribute('aria-hidden', show ? 'false' : 'true');
+            // field yang disembunyikan di-disable supaya tidak ikut validasi & tidak terkirim
+            section.querySelectorAll('input, select, textarea').forEach((field) => {
+                field.disabled = !show;
+            });
+        });
+
+        const titleEl = document.getElementById('faqModalTitle');
+        if (titleEl) {
+            titleEl.textContent = config.title;
+        }
+        const nameLabel = document.getElementById('modalNamaLabel');
+        if (nameLabel) {
+            nameLabel.textContent = config.nameLabel;
+        }
+    };
+
+    if (faqOrderForm) {
+        faqOrderForm.querySelectorAll('input[name="keperluan"]').forEach((radio) => {
+            radio.addEventListener('change', applyPurpose);
+        });
+        applyPurpose();
+    }
+
     const openModal = (triggerButton) => {
         if (!faqModal) {
             return;
@@ -70,6 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (triggerButton && faqOrderForm) {
             setRadioValue(faqOrderForm, 'keperluan', triggerButton.getAttribute('data-preset-keperluan'));
             setRadioValue(faqOrderForm, 'ukuran', triggerButton.getAttribute('data-preset-ukuran'));
+            applyPurpose();
         }
 
         faqModal.classList.remove('hidden');
@@ -131,15 +178,37 @@ document.addEventListener('DOMContentLoaded', () => {
             'Pesan Kerupuk': 'Halo Admin Kerupuk Eka Sari, saya ingin pesan kerupuk:'
         };
 
-        const lines = [
-            introByPurpose[keperluan] || introByPurpose['Pesan Kerupuk'],
-            '',
-            `Nama: ${nama}`,
-            `Ukuran: ${ukuran}`,
-            `Kondisi: ${kondisi}`,
-            `Jumlah: ${jumlah}`,
-            `Alamat Pengiriman: ${alamat}`
-        ];
+        const usaha = (formData.get('usaha') || '').toString().trim();
+        const jenisUsaha = (formData.get('jenis_usaha') || '').toString().trim();
+        const kebutuhan = (formData.get('kebutuhan') || '').toString().trim();
+        const periode = (formData.get('periode') || '').toString().trim().toLowerCase();
+
+        const intro = introByPurpose[keperluan] || introByPurpose['Pesan Kerupuk'];
+        let lines;
+
+        if (keperluan === 'Tanya Harga & Ongkir') {
+            lines = [intro, '', `Nama: ${nama}`, `Kota / Alamat: ${alamat}`];
+        } else if (keperluan === 'Grosir / Warung') {
+            lines = [
+                intro,
+                '',
+                `Nama: ${nama}`,
+                `Nama Usaha: ${usaha}`,
+                `Jenis Usaha: ${jenisUsaha}`,
+                `Estimasi Kebutuhan: ${kebutuhan} Bal ${periode}`,
+                `Kota / Alamat: ${alamat}`
+            ];
+        } else {
+            lines = [
+                intro,
+                '',
+                `Nama: ${nama}`,
+                `Ukuran: ${ukuran}`,
+                `Kondisi: ${kondisi}`,
+                `Jumlah: ${jumlah}`,
+                `Alamat Pengiriman: ${alamat}`
+            ];
+        }
 
         if (catatan) {
             lines.push(`Catatan: ${catatan}`);

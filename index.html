@@ -800,85 +800,162 @@
                     </div>
                 </div>
 
-                <div>
-                    <label for="modalNama" class="block text-xs font-bold text-slate-700 mb-1">Nama Anda</label>
-                    <input id="modalNama" name="nama" type="text" required placeholder="Contoh: Ibu Sari / Warung Maju"
-                           class="w-full rounded-xl border border-slate-200 bg-bluebrand-ice/50 px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-200 transition-all">
-                </div>
-
-                <div class="space-y-3">
-                    <div>
-                        <span class="block text-xs font-bold text-slate-700 mb-1">Ukuran Kerupuk</span>
-                        <div class="grid grid-cols-3 gap-2">
-                            <label class="cursor-pointer">
-                                <input type="radio" name="ukuran" value="Besar" checked class="sr-only peer">
-                                <span class="block text-center rounded-xl border border-slate-200 bg-slate-50 py-2 text-xs font-semibold text-slate-600 peer-checked:border-blue-500 peer-checked:bg-blue-500 peer-checked:text-white transition-all">
-                                    Besar
-                                </span>
-                            </label>
-                            <label class="cursor-pointer">
-                                <input type="radio" name="ukuran" value="Sedang" class="sr-only peer">
-                                <span class="block text-center rounded-xl border border-slate-200 bg-slate-50 py-2 text-xs font-semibold text-slate-600 peer-checked:border-blue-500 peer-checked:bg-blue-500 peer-checked:text-white transition-all">
-                                    Sedang
-                                </span>
-                            </label>
-                            <label class="cursor-pointer">
-                                <input type="radio" name="ukuran" value="Kecil" class="sr-only peer">
-                                <span class="block text-center rounded-xl border border-slate-200 bg-slate-50 py-2 text-xs font-semibold text-slate-600 peer-checked:border-blue-500 peer-checked:bg-blue-500 peer-checked:text-white transition-all">
-                                    Kecil
-                                </span>
-                            </label>
-                        </div>
-                    </div>
-
-                    <div>
-                        <span class="block text-xs font-bold text-slate-700 mb-1">Kondisi</span>
-                        <div class="grid grid-cols-2 gap-2">
-                            <label class="cursor-pointer">
-                                <input type="radio" name="kondisi" value="Matang" checked class="sr-only peer">
-                                <span class="block text-center rounded-xl border border-slate-200 bg-slate-50 py-2 text-xs font-semibold text-slate-600 peer-checked:border-emerald-600 peer-checked:bg-emerald-600 peer-checked:text-white transition-all">
-                                    Matang
-                                </span>
-                            </label>
-                            <label class="cursor-pointer">
-                                <input type="radio" name="kondisi" value="Mentah" class="sr-only peer">
-                                <span class="block text-center rounded-xl border border-slate-200 bg-slate-50 py-2 text-xs font-semibold text-slate-600 peer-checked:border-emerald-600 peer-checked:bg-emerald-600 peer-checked:text-white transition-all">
-                                    Mentah
-                                </span>
-                            </label>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label for="modalJumlah" class="block text-xs font-bold text-slate-700 mb-1">Jumlah Pesanan</label>
-                        <div class="flex items-stretch gap-2">
-                            <input id="modalJumlah" name="jumlah" type="number" inputmode="numeric" min="1" step="1" value="1" required placeholder="0"
-                                   class="w-24 shrink-0 rounded-xl border border-slate-200 bg-bluebrand-ice/50 px-3.5 py-2.5 text-xs sm:text-sm text-center font-semibold text-slate-800 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200 transition-all">
-                            <div class="flex flex-1 gap-2">
-                                <label class="cursor-pointer flex-1">
-                        <input type="radio" name="satuan" value="Bal" checked class="sr-only peer">
-                        <span class="flex h-full items-center justify-center rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs sm:text-sm font-semibold text-slate-600 peer-checked:border-blue-500 peer-checked:bg-blue-500 peer-checked:text-white transition-all">Bal</span>
-                    </label>
-                                <label class="cursor-pointer flex-1">
-                        <input type="radio" name="satuan" value="Bungkus" class="sr-only peer">
-                        <span class="flex h-full items-center justify-center rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs sm:text-sm font-semibold text-slate-600 peer-checked:border-blue-500 peer-checked:bg-blue-500 peer-checked:text-white transition-all">Bungkus</span>
-                    </label>
+                <div data-show-for="tanya" class="grid grid-rows-[1fr] transition-[grid-template-rows,opacity,margin] duration-300 ease-out">
+                    <div class="overflow-hidden min-h-0">
+                        <div class="space-y-4">
+                            <div class="rounded-2xl border border-blue-200 bg-bluebrand-ice/60 p-4">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <i data-lucide="tag" class="w-4 h-4 text-blue-600"></i>
+                                    <span class="text-xs font-extrabold uppercase tracking-wider text-blue-700">Daftar Harga</span>
+                                </div>
+                                <table class="w-full text-left text-[11px] sm:text-xs">
+                                    <thead>
+                                        <tr class="text-slate-500">
+                                            <th class="pb-1.5 pr-2 font-semibold">Ukuran</th>
+                                            <th class="pb-1.5 px-2 font-semibold">Matang</th>
+                                            <th class="pb-1.5 pl-2 font-semibold">Mentah</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                            <tr class="border-t border-blue-100">
+                                <td class="py-2 pr-2 font-bold text-slate-800">Besar</td>
+                                <td class="py-2 px-2 text-slate-600">Bungkus <b class="text-slate-800">Rp xxx</b><br>Bal <b class="text-slate-800">Rp xxx</b></td>
+                                <td class="py-2 pl-2 text-slate-600">Bungkus <b class="text-slate-800">Rp xxx</b><br>Bal <b class="text-slate-800">Rp xxx</b></td>
+                            </tr>
+                            <tr class="border-t border-blue-100">
+                                <td class="py-2 pr-2 font-bold text-slate-800">Sedang</td>
+                                <td class="py-2 px-2 text-slate-600">Bungkus <b class="text-slate-800">Rp xxx</b><br>Bal <b class="text-slate-800">Rp xxx</b></td>
+                                <td class="py-2 pl-2 text-slate-600">Bungkus <b class="text-slate-800">Rp xxx</b><br>Bal <b class="text-slate-800">Rp xxx</b></td>
+                            </tr>
+                            <tr class="border-t border-blue-100">
+                                <td class="py-2 pr-2 font-bold text-slate-800">Kecil</td>
+                                <td class="py-2 px-2 text-slate-600">Bungkus <b class="text-slate-800">Rp xxx</b><br>Bal <b class="text-slate-800">Rp xxx</b></td>
+                                <td class="py-2 pl-2 text-slate-600">Bungkus <b class="text-slate-800">Rp xxx</b><br>Bal <b class="text-slate-800">Rp xxx</b></td>
+                            </tr>
+                                    </tbody>
+                                </table>
+                                <p class="mt-2 text-[11px] text-slate-500">*Harga belum termasuk ongkos kirim. Isi kota di bawah untuk cek ongkir.</p>
                             </div>
                         </div>
                     </div>
-                    <div>
-                        <label for="modalAlamat" class="block text-xs font-bold text-slate-700 mb-1">Kota / Alamat</label>
-                        <input id="modalAlamat" name="alamat" type="text" required placeholder="Contoh: Bandung"
-                               class="w-full rounded-xl border border-slate-200 bg-bluebrand-ice/50 px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-200 transition-all">
+                </div>
+                <div>
+                    <label for="modalNama" id="modalNamaLabel" class="block text-xs font-bold text-slate-700 mb-1">Nama Anda</label>
+                    <input id="modalNama" name="nama" type="text" required placeholder="Contoh: Ibu Sari" class="w-full rounded-xl border border-slate-200 bg-bluebrand-ice/50 px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-200 transition-all">
+                </div>
+                <div data-show-for="pesan" class="grid grid-rows-[1fr] transition-[grid-template-rows,opacity,margin] duration-300 ease-out">
+                    <div class="overflow-hidden min-h-0">
+                        <div class="space-y-4">
+                            <div>
+                                <span class="block text-xs font-bold text-slate-700 mb-1">Ukuran Kerupuk</span>
+                                <div class="grid grid-cols-3 gap-2">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="ukuran" value="Besar" checked class="sr-only peer">
+                                <span class="block text-center rounded-xl border border-slate-200 bg-slate-50 py-2 text-xs font-semibold text-slate-600 peer-checked:border-blue-500 peer-checked:bg-blue-500 peer-checked:text-white transition-all">Besar</span>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="ukuran" value="Sedang" class="sr-only peer">
+                                <span class="block text-center rounded-xl border border-slate-200 bg-slate-50 py-2 text-xs font-semibold text-slate-600 peer-checked:border-blue-500 peer-checked:bg-blue-500 peer-checked:text-white transition-all">Sedang</span>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="ukuran" value="Kecil" class="sr-only peer">
+                                <span class="block text-center rounded-xl border border-slate-200 bg-slate-50 py-2 text-xs font-semibold text-slate-600 peer-checked:border-blue-500 peer-checked:bg-blue-500 peer-checked:text-white transition-all">Kecil</span>
+                            </label>
+                            </div>
+                            </div>
+                            <div>
+                                <span class="block text-xs font-bold text-slate-700 mb-1">Kondisi</span>
+                                <div class="grid grid-cols-2 gap-2">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="kondisi" value="Matang" checked class="sr-only peer">
+                                <span class="block text-center rounded-xl border border-slate-200 bg-slate-50 py-2 text-xs font-semibold text-slate-600 peer-checked:border-emerald-600 peer-checked:bg-emerald-600 peer-checked:text-white transition-all">Matang</span>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="kondisi" value="Mentah" class="sr-only peer">
+                                <span class="block text-center rounded-xl border border-slate-200 bg-slate-50 py-2 text-xs font-semibold text-slate-600 peer-checked:border-emerald-600 peer-checked:bg-emerald-600 peer-checked:text-white transition-all">Mentah</span>
+                            </label>
+                            </div>
+                            </div>
+                            <div>
+                                <label for="modalJumlah" class="block text-xs font-bold text-slate-700 mb-1">Jumlah Pesanan</label>
+                                <div class="flex items-stretch gap-2">
+                                    <input id="modalJumlah" name="jumlah" type="number" inputmode="numeric" min="1" step="1" value="1" required class="w-24 shrink-0 rounded-xl border border-slate-200 bg-bluebrand-ice/50 px-3.5 py-2.5 text-xs sm:text-sm text-center font-semibold text-slate-800 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-200 transition-all">
+                                    <div class="flex flex-1 gap-2">
+                            <label class="cursor-pointer flex-1">
+                                <input type="radio" name="satuan" value="Bal" checked class="sr-only peer">
+                                <span class="flex h-full items-center justify-center rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs sm:text-sm font-semibold text-slate-600 peer-checked:border-blue-500 peer-checked:bg-blue-500 peer-checked:text-white transition-all">Bal</span>
+                            </label>
+                            <label class="cursor-pointer flex-1">
+                                <input type="radio" name="satuan" value="Bungkus" class="sr-only peer">
+                                <span class="flex h-full items-center justify-center rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs sm:text-sm font-semibold text-slate-600 peer-checked:border-blue-500 peer-checked:bg-blue-500 peer-checked:text-white transition-all">Bungkus</span>
+                            </label>
+                            </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
-
+                <div data-show-for="grosir" class="grid grid-rows-[1fr] transition-[grid-template-rows,opacity,margin] duration-300 ease-out">
+                    <div class="overflow-hidden min-h-0">
+                        <div class="space-y-4">
+                            <div>
+                                <label for="modalUsaha" class="block text-xs font-bold text-slate-700 mb-1">Nama Usaha</label>
+                                <input id="modalUsaha" name="usaha" type="text" required placeholder="Contoh: Warung Maju Jaya" class="w-full rounded-xl border border-slate-200 bg-bluebrand-ice/50 px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-200 transition-all">
+                            </div>
+                            <div>
+                                <span class="block text-xs font-bold text-slate-700 mb-1">Jenis Usaha</span>
+                                <div class="grid grid-cols-4 gap-2">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="jenis_usaha" value="Warung" checked class="sr-only peer">
+                                <span class="block text-center rounded-xl border border-slate-200 bg-slate-50 py-2 text-xs font-semibold text-slate-600 peer-checked:border-blue-500 peer-checked:bg-blue-500 peer-checked:text-white transition-all">Warung</span>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="jenis_usaha" value="Katering" class="sr-only peer">
+                                <span class="block text-center rounded-xl border border-slate-200 bg-slate-50 py-2 text-xs font-semibold text-slate-600 peer-checked:border-blue-500 peer-checked:bg-blue-500 peer-checked:text-white transition-all">Katering</span>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="jenis_usaha" value="Reseller" class="sr-only peer">
+                                <span class="block text-center rounded-xl border border-slate-200 bg-slate-50 py-2 text-xs font-semibold text-slate-600 peer-checked:border-blue-500 peer-checked:bg-blue-500 peer-checked:text-white transition-all">Reseller</span>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="jenis_usaha" value="Lainnya" class="sr-only peer">
+                                <span class="block text-center rounded-xl border border-slate-200 bg-slate-50 py-2 text-xs font-semibold text-slate-600 peer-checked:border-blue-500 peer-checked:bg-blue-500 peer-checked:text-white transition-all">Lainnya</span>
+                            </label>
+                            </div>
+                            </div>
+                            <div>
+                                <label for="modalKebutuhan" class="block text-xs font-bold text-slate-700 mb-1">Estimasi Kebutuhan (Bal)</label>
+                                <div class="flex items-stretch gap-2">
+                                    <input id="modalKebutuhan" name="kebutuhan" type="number" inputmode="numeric" min="1" step="1" value="1" required class="w-24 shrink-0 rounded-xl border border-slate-200 bg-bluebrand-ice/50 px-3.5 py-2.5 text-xs sm:text-sm text-center font-semibold text-slate-800 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-200 transition-all">
+                                    <div class="flex flex-1 gap-2">
+                            <label class="cursor-pointer flex-1">
+                                <input type="radio" name="periode" value="Per Minggu" checked class="sr-only peer">
+                                <span class="flex h-full items-center justify-center rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs sm:text-sm font-semibold text-slate-600 peer-checked:border-blue-500 peer-checked:bg-blue-500 peer-checked:text-white transition-all">Per Minggu</span>
+                            </label>
+                            <label class="cursor-pointer flex-1">
+                                <input type="radio" name="periode" value="Per Bulan" class="sr-only peer">
+                                <span class="flex h-full items-center justify-center rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs sm:text-sm font-semibold text-slate-600 peer-checked:border-blue-500 peer-checked:bg-blue-500 peer-checked:text-white transition-all">Per Bulan</span>
+                            </label>
+                            </div>
+                                </div>
+                            </div>
+                            <div class="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 flex gap-3">
+                                <i data-lucide="badge-percent" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+                                <div class="text-xs text-emerald-900 leading-relaxed">
+                                    <p class="font-bold mb-0.5">Keuntungan Grosir</p>
+                                    <p>Harga khusus mulai <b>Rp xxx / Bal</b> &bull; Minimal order <b>xxx Bal</b> &bull; Bisa kirim rutin terjadwal.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <label for="modalAlamat" class="block text-xs font-bold text-slate-700 mb-1">Kota / Alamat</label>
+                    <input id="modalAlamat" name="alamat" type="text" required placeholder="Contoh: Bandung" class="w-full rounded-xl border border-slate-200 bg-bluebrand-ice/50 px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-200 transition-all">
+                </div>
                 <div>
                     <label for="modalCatatan" class="block text-xs font-bold text-slate-700 mb-1">Pertanyaan / Catatan (Opsional)</label>
-                    <textarea id="modalCatatan" name="catatan" rows="2" placeholder="Contoh: Mau tanya ongkir atau jadwal kirim rutin..."
-                              class="w-full rounded-xl border border-slate-200 bg-bluebrand-ice/50 px-3.5 py-2 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-200 transition-all resize-none"></textarea>
+                    <textarea id="modalCatatan" name="catatan" rows="2" placeholder="Contoh: Mau tanya ongkir atau jadwal kirim rutin..." class="w-full rounded-xl border border-slate-200 bg-bluebrand-ice/50 px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-200 transition-all resize-none"></textarea>
                 </div>
 
                 <!-- Modal Actions -->

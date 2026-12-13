@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kerupuk Eka Sari - Renyah, Gurih & Higienis</title>
+    <meta name="description" content="Kerupuk Eka Sari - Produsen kerupuk putih renyah, gurih, dan higienis. Tersedia ukuran besar, sedang, dan kecil dalam kondisi mentah maupun matang.">
+    <meta name="keywords" content="kerupuk eka sari, kerupuk, kerupuk putih, kerupuk mawar, kerupuk kaleng, kerupuk mentah, kerupuk matang">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                        bluebrand: {
+                            royal: '#2563EB',
+                            sky: '#0284C7',
+                            ice: '#F8FBFF',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        heading: ['"Outfit"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="bg-bluebrand-ice text-slate-800 font-sans antialiased overflow-x-hidden selection:bg-blue-200 selection:text-blue-900">
+
+    <!-- Top Announcement Bar -->
+    <aside aria-label="Pengumuman" class="bg-gradient-to-r from-blue-600 via-sky-600 to-blue-700 text-white text-xs sm:text-sm py-2 px-4 shadow-sm">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-2 mx-auto sm:mx-0">
+                <span class="inline-flex items-center justify-center bg-white/20 text-white px-2 py-0.5 rounded text-[11px] font-bold tracking-wide uppercase">Info</span>
+                <span>Kerupuk Eka Sari - Melayani Pesanan Matang &amp; Mentah (Eceran &amp; Grosir)</span>
+            </div>
+            <div class="hidden sm:flex items-center gap-4 text-xs font-medium">
+                <a href="https://wa.me/6281234567890?text=Halo%20Admin%20Kerupuk%20Eka%20Sari%2C%20saya%20ingin%20bertanya%20seputar%20pemesanan%20kerupuk." target="_blank" rel="noopener noreferrer" class="hover:underline flex items-center gap-1">
+                    <i data-lucide="phone-call" class="w-3.5 h-3.5"></i> Hubungi via WhatsApp: 0812-3456-7890
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Navigation Header -->
+    <header class="sticky top-0 z-40 glass-nav border-b border-blue-100 transition-all duration-300 shadow-sm" id="mainHeader">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-blue-500 to-sky-500 flex items-center justify-center text-white shadow-md shadow-sky-500/20 group-hover:scale-105 transition-transform duration-300">
+                        <i data-lucide="sparkles" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="font-heading font-black text-2xl tracking-tight text-slate-900 group-hover:text-blue-600 transition-colors">EKA SARI</span>
+                        <p class="text-xs text-slate-500 font-medium">Kerupuk Asli Gurih &amp; Renyah</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-8 font-medium text-slate-700 text-sm">
+                    <a href="#beranda" class="hover:text-blue-600 transition-colors py-1">Beranda</a>
+                    <a href="#produk" class="hover:text-blue-600 transition-colors py-1">Pilihan Kerupuk</a>
+                    <a href="#keunggulan" class="hover:text-blue-600 transition-colors py-1">Keunggulan</a>
+                    <a href="#kemitraan" class="hover:text-blue-600 transition-colors py-1">Grosir &amp; Warung</a>
+                    <a href="#tips" class="hover:text-blue-600 transition-colors py-1">Tips Menggoreng</a>
+                    <a href="#faq" class="hover:text-blue-600 transition-colors py-1">FAQ</a>
+                </nav>
+
+                <!-- Action Button -->
+                <div class="flex items-center gap-3">
+                    <button type="button" data-modal-open="faqModal" data-preset-keperluan="Pesan Kerupuk" class="inline-flex items-center gap-2 bg-gradient-to-r from-blue-500 via-sky-500 to-blue-600 hover:from-blue-600 hover:to-sky-600 text-white font-semibold text-sm px-5 py-2.5 rounded-xl shadow-md shadow-sky-500/20 transition-all duration-300 cursor-pointer">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>Pesan via WhatsApp</span>
+                    </button>
+
+                    <!-- Mobile Menu Hamburger -->
+                    <button type="button" data-menu-toggle aria-label="Buka menu navigasi" class="md:hidden p-2.5 rounded-xl text-slate-700 hover:bg-blue-100">
+                        <i data-lucide="menu" id="hamburgerIcon" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobileMenu" class="hidden md:hidden border-t border-blue-100 bg-bluebrand-ice/95 backdrop-blur-md px-6 py-5 space-y-3 font-medium text-slate-700 shadow-xl">
+            <a href="#beranda" data-menu-close class="block py-2 text-slate-900 font-semibold hover:text-blue-600">Beranda</a>
+            <a href="#produk" data-menu-close class="block py-2 hover:text-blue-600">Pilihan Kerupuk</a>
+            <a href="#keunggulan" data-menu-close class="block py-2 hover:text-blue-600">Keunggulan</a>
+            <a href="#kemitraan" data-menu-close class="block py-2 hover:text-blue-600">Grosir &amp; Warung</a>
+            <a href="#tips" data-menu-close class="block py-2 hover:text-blue-600">Tips Menggoreng</a>
+            <a href="#faq" data-menu-close class="block py-2 hover:text-blue-600">Tanya Jawab (FAQ)</a>
+            <div class="pt-3 border-t border-blue-200/60">
+                <button type="button" data-menu-close data-modal-open="faqModal" data-preset-keperluan="Pesan Kerupuk" class="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-blue-500 to-sky-500 text-white font-semibold py-3 rounded-xl shadow-md cursor-pointer">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i> Pesan via WhatsApp
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="relative pt-10 pb-16 md:pt-16 md:pb-24 overflow-hidden hero-pattern">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                
+                <!-- Left Column: Simple & Clear Copy -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center gap-2 bg-gradient-to-r from-blue-100 to-sky-100 border border-blue-300 text-blue-900 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold shadow-xs">
+                        <span class="flex h-2 w-2 rounded-full bg-sky-500"></span>
+                        <span>Kerupuk Putih Gurih &amp; Renyah</span>
+                    </div>
+
+                    <h1 class="font-heading font-black text-4xl sm:text-5xl lg:text-6xl text-slate-900 tracking-tight leading-[1.15]">
+                        Kerupuk <span class="bg-gradient-to-r from-blue-600 via-sky-500 to-indigo-600 bg-clip-text text-transparent">Eka Sari</span>
+                    </h1>
+
+                    <p class="text-slate-600 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        Kerupuk putih gurih, renyah mekar, dan higienis. Tersedia ukuran besar, sedang, dan kecil, bisa dipesan dalam kondisi <strong>mentah</strong> maupun <strong>matang</strong> untuk santapan keluarga, warung makan, maupun katering.
+                    </p>
+
+                    <!-- Feature Badges -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
+                        <div class="flex items-center gap-2 bg-white/90 border border-blue-200 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-slate-700 shadow-xs">
+                            <i data-lucide="check" class="w-4 h-4 text-emerald-600"></i>
+                            <span>Renyah &amp; Gurih</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-white/90 border border-blue-200 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-slate-700 shadow-xs">
+                            <i data-lucide="check" class="w-4 h-4 text-emerald-600"></i>
+                            <span>Bisa Mentah &amp; Matang</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-white/90 border border-blue-200 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-slate-700 shadow-xs">
+                            <i data-lucide="check" class="w-4 h-4 text-emerald-600"></i>
+                            <span>Higienis &amp; Bersih</span>
+                        </div>
+                    </div>
+
+                    <!-- CTA Buttons -->
+                    <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#produk" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-blue-500 to-sky-500 hover:from-blue-600 hover:to-sky-600 text-white font-bold text-base px-8 py-4 rounded-2xl shadow-xl shadow-sky-500/25 transition-all duration-300">
+                            <i data-lucide="eye" class="w-5 h-5"></i>
+                            <span>Lihat Pilihan Kerupuk</span>
+                        </a>
+
+                        <a href="https://wa.me/6281234567890?text=Halo%20Admin%20Kerupuk%20Eka%20Sari%2C%20saya%20ingin%20bertanya%20seputar%20pemesanan%20kerupuk." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 border-2 border-slate-200 hover:border-blue-400 text-slate-800 font-bold text-base px-7 py-4 rounded-2xl shadow-xs transition-all">
+                            <i data-lucide="message-circle" class="w-5 h-5 text-emerald-600"></i>
+                            <span>Hubungi via WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: User's Real Kerupuk Image -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <!-- Decorative Frame -->
+                        <div class="relative rounded-3xl overflow-hidden bg-white p-3 sm:p-4 border border-blue-200 shadow-2xl">
+                            <div class="relative aspect-4/3 sm:aspect-square rounded-2xl overflow-hidden bg-blue-50">
+                                <img src="assets/kerupuk-sedang.jpg" 
+                                     alt="Kerupuk Putih Eka Sari Renyah Gurih" 
+                                     class="w-full h-full object-cover object-center" 
+                                     loading="eager" />
+                                
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent"></div>
+
+                                <div class="absolute bottom-4 left-4 right-4 text-white">
+                                    <span class="text-xs font-semibold uppercase tracking-wider text-blue-300">Kerupuk Eka Sari</span>
+                                    <h2 class="font-heading font-black text-xl sm:text-2xl leading-tight">Kerupuk Putih Asli</h2>
+                                    <p class="text-xs text-slate-200 mt-0.5">Mekar sempurna, renyah, dan gurih pas di setiap gigitan.</p>
+                                </div>
+                            </div>
+
+                            <div class="mt-3 p-3 bg-blue-50/90 rounded-xl border border-blue-100 flex items-center justify-between text-xs font-medium text-slate-700">
+                                <span class="flex items-center gap-1.5 text-slate-900 font-bold">
+                                    <i data-lucide="package" class="w-4 h-4 text-blue-600"></i>
+                                    Ukuran Besar, Sedang &amp; Kecil
+                                </span>
+                                <span class="text-blue-800 bg-blue-200/80 px-2.5 py-1 rounded-md font-semibold">Siap Santap &amp; Mentah</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Section: Kerupuk Putih Besar, Sedang & Kecil, Mentah & Matang -->
+    <section id="produk" class="py-16 sm:py-20 bg-white border-y border-blue-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto space-y-3 mb-12">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-sky-600 bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">
+                    Pilihan Produk
+                </span>
+                <h2 class="font-heading font-black text-3xl sm:text-4xl text-slate-900">
+                    Pilihan Kerupuk
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    Tersedia dalam 3 pilihan ukuran (<strong>Besar</strong>, <strong>Sedang</strong>, dan <strong>Kecil</strong>) dengan opsi <strong>Matang (Siap Santap)</strong> maupun <strong>Mentah (Siap Goreng)</strong>.
+                </p>
+            </div>
+
+            <!-- Three Products Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 max-w-6xl mx-auto">
+                
+                <!-- Product 1: Kerupuk Putih (Besar) -->
+                <div class="bg-bluebrand-ice rounded-3xl overflow-hidden border border-blue-200 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col group">
+                    <div class="relative aspect-16/10 overflow-hidden bg-blue-100/50">
+                        <img src="assets/kerupuk-besar.jpg" 
+                             alt="Kerupuk Putih Besar Eka Sari" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                             loading="lazy" />
+                        <span class="absolute top-4 left-4 bg-blue-600 text-white font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-full shadow">
+                            Ukuran Besar
+                        </span>
+                        <div class="absolute top-4 right-4 bg-white/95 text-slate-800 text-xs font-bold px-2.5 py-1 rounded-lg border border-blue-200 shadow-xs">
+                            Mentah &amp; Matang
+                        </div>
+                    </div>
+
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <h3 class="font-heading font-black text-xl lg:text-2xl text-slate-900 group-hover:text-blue-600 transition-colors">
+                                Kerupuk Putih (Besar)
+                            </h3>
+                            <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                                Kerupuk putih ukuran besar yang mekar lebar, renyah garing, dan gurih sedap. Cocok untuk sajian warung, rumah makan, katering, maupun stok camilan keluarga.
+                            </p>
+                            
+                            <!-- Options available -->
+                            <div class="mt-4 space-y-2">
+                                <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Pilihan yang Tersedia:</div>
+                                <div class="flex flex-wrap gap-2 text-xs">
+                                    <span class="bg-white border border-blue-200 text-blue-900 px-3 py-1.5 rounded-xl font-medium flex items-center gap-1.5">
+                                        <i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-600"></i>
+                                        Matang (Siap Santap)
+                                    </span>
+                                    <span class="bg-white border border-blue-200 text-blue-900 px-3 py-1.5 rounded-xl font-medium flex items-center gap-1.5">
+                                        <i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-600"></i>
+                                        Mentah (Siap Goreng)
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Order Action Button -->
+                        <div class="pt-4 border-t border-blue-200/70">
+                            <button type="button"
+                                    data-modal-open="faqModal"
+                                    data-preset-keperluan="Pesan Kerupuk"
+                                    data-preset-ukuran="Besar"
+                                    class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-blue-500 to-sky-500 hover:from-blue-600 hover:to-sky-600 text-white font-bold text-sm py-3 px-5 rounded-xl shadow-md transition-all cursor-pointer">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                <span>Pesan via WhatsApp</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2: Kerupuk Putih (Sedang) -->
+                <div class="bg-bluebrand-ice rounded-3xl overflow-hidden border border-blue-200 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col group">
+                    <div class="relative aspect-16/10 overflow-hidden bg-blue-100/50">
+                        <img src="assets/kerupuk-sedang.jpg" 
+                             alt="Kerupuk Putih Sedang Eka Sari" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                             loading="lazy" />
+                        <span class="absolute top-4 left-4 bg-sky-600 text-white font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-full shadow">
+                            Ukuran Sedang
+                        </span>
+                        <div class="absolute top-4 right-4 bg-white/95 text-slate-800 text-xs font-bold px-2.5 py-1 rounded-lg border border-blue-200 shadow-xs">
+                            Mentah &amp; Matang
+                        </div>
+                    </div>
+
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <h3 class="font-heading font-black text-xl lg:text-2xl text-slate-900 group-hover:text-blue-600 transition-colors">
+                                Kerupuk Putih (Sedang)
+                            </h3>
+                            <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                                Kerupuk putih ukuran sedang yang pas sebagai pendamping lauk sehari-hari. Teksturnya renyah merata, gurih nikmat, dan cocok untuk nasi uduk, soto, maupun prasmanan.
+                            </p>
+                            
+                            <!-- Options available -->
+                            <div class="mt-4 space-y-2">
+                                <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Pilihan yang Tersedia:</div>
+                                <div class="flex flex-wrap gap-2 text-xs">
+                                    <span class="bg-white border border-blue-200 text-blue-900 px-3 py-1.5 rounded-xl font-medium flex items-center gap-1.5">
+                                        <i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-600"></i>
+                                        Matang (Siap Santap)
+                                    </span>
+                                    <span class="bg-white border border-blue-200 text-blue-900 px-3 py-1.5 rounded-xl font-medium flex items-center gap-1.5">
+                                        <i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-600"></i>
+                                        Mentah (Siap Goreng)
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Order Action Button -->
+                        <div class="pt-4 border-t border-blue-200/70">
+                            <button type="button"
+                                    data-modal-open="faqModal"
+                                    data-preset-keperluan="Pesan Kerupuk"
+                                    data-preset-ukuran="Sedang"
+                                    class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-blue-500 to-sky-500 hover:from-blue-600 hover:to-sky-600 text-white font-bold text-sm py-3 px-5 rounded-xl shadow-md transition-all cursor-pointer">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                <span>Pesan via WhatsApp</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3: Kerupuk Putih (Kecil) -->
+                <div class="bg-bluebrand-ice rounded-3xl overflow-hidden border border-blue-200 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col group">
+                    <div class="relative aspect-16/10 overflow-hidden bg-blue-100/50">
+                        <img src="assets/kerupuk-kecil.jpg" 
+                             alt="Kerupuk Putih Kecil Eka Sari" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                             loading="lazy" />
+                        <span class="absolute top-4 left-4 bg-indigo-600 text-white font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-full shadow">
+                            Ukuran Kecil
+                        </span>
+                        <div class="absolute top-4 right-4 bg-white/95 text-slate-800 text-xs font-bold px-2.5 py-1 rounded-lg border border-blue-200 shadow-xs">
+                            Mentah &amp; Matang
+                        </div>
+                    </div>
+
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <h3 class="font-heading font-black text-xl lg:text-2xl text-slate-900 group-hover:text-blue-600 transition-colors">
+                                Kerupuk Putih (Kecil)
+                            </h3>
+                            <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                                Kerupuk putih ukuran mini/kecil yang pas sekali suap. Tekstur renyah ringan dan gurih, sangat digemari anak-anak dan cocok untuk pelengkap bubur, soto, gado-gado, dan nasi goreng.
+                            </p>
+                            
+                            <!-- Options available -->
+                            <div class="mt-4 space-y-2">
+                                <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Pilihan yang Tersedia:</div>
+                                <div class="flex flex-wrap gap-2 text-xs">
+                                    <span class="bg-white border border-blue-200 text-blue-900 px-3 py-1.5 rounded-xl font-medium flex items-center gap-1.5">
+                                        <i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-600"></i>
+                                        Matang (Siap Santap)
+                                    </span>
+                                    <span class="bg-white border border-blue-200 text-blue-900 px-3 py-1.5 rounded-xl font-medium flex items-center gap-1.5">
+                                        <i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-600"></i>
+                                        Mentah (Siap Goreng)
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Order Action Button -->
+                        <div class="pt-4 border-t border-blue-200/70">
+                            <button type="button"
+                                    data-modal-open="faqModal"
+                                    data-preset-keperluan="Pesan Kerupuk"
+                                    data-preset-ukuran="Kecil"
+                                    class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-blue-500 to-sky-500 hover:from-blue-600 hover:to-sky-600 text-white font-bold text-sm py-3 px-5 rounded-xl shadow-md transition-all cursor-pointer">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                <span>Pesan via WhatsApp</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Quick WhatsApp Inquiry Card -->
+            <div class="mt-12 max-w-4xl mx-auto p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-blue-500 via-sky-500 to-blue-600 text-white shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6">
+                <div class="text-center sm:text-left space-y-1">
+                    <h3 class="font-heading font-black text-xl sm:text-2xl">Butuh Jumlah Banyak atau Custom Order?</h3>
+                    <p class="text-xs sm:text-sm text-blue-100">
+                        Kami melayani pembelian eceran, bal besar, maupun karungan untuk kebutuhan warung, pesta, dan katering.
+                    </p>
+                </div>
+                <button type="button"
+                        data-modal-open="faqModal"
+                        data-preset-keperluan="Grosir / Warung"
+                        class="shrink-0 bg-white text-slate-900 hover:bg-blue-50 font-bold px-6 py-3 rounded-xl shadow-md transition-all flex items-center gap-2 text-sm cursor-pointer">
+                    <i data-lucide="message-circle" class="w-4 h-4 text-emerald-600"></i>
+                    <span>Pesan Jumlah Banyak</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Keunggulan Section -->
+    <section id="keunggulan" class="py-16 sm:py-20 bg-bluebrand-ice">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto space-y-3">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-blue-700 bg-blue-100 border border-blue-300 px-3 py-1 rounded-full">
+                    Kualitas Terjaga
+                </span>
+                <h2 class="font-heading font-black text-3xl sm:text-4xl text-slate-900">
+                    Keunggulan Kerupuk Eka Sari
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    Kami mengutamakan kebersihan, kerenyahan, dan rasa gurih alami yang pas di lidah.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+                <div class="bg-white rounded-3xl p-6 border border-blue-200/80 shadow-xs">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center mb-4">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900 mb-1">Bersih &amp; Higienis</h3>
+                    <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                        Diproduksi dengan proses yang bersih dan bahan pilihan yang aman dikonsumsi seluruh keluarga.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 border border-blue-200/80 shadow-xs">
+                    <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center mb-4">
+                        <i data-lucide="sparkles" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900 mb-1">Minyak Bersih</h3>
+                    <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                        Untuk varian matang, digoreng dengan minyak bermutu sehingga tidak bau tengik dan tidak seret di leher.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 border border-blue-200/80 shadow-xs">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center mb-4">
+                        <i data-lucide="zap" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900 mb-1">Mekar Sempurna</h3>
+                    <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                        Pengeringan optimal membuat kerupuk mentah mekar maksimal saat digoreng dan renyahnya tahan lama.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 border border-blue-200/80 shadow-xs">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-4">
+                        <i data-lucide="truck" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900 mb-1">Siap Kirim</h3>
+                    <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                        Siap melayani pesanan eceran, warung, rumah makan, katering, hingga kemitraan reseller.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Grosir & Kemitraan Warung (No Specific Price Tags) -->
+    <section id="kemitraan" class="py-16 sm:py-20 bg-white border-t border-blue-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                
+                <div class="lg:col-span-7 space-y-5">
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-700 bg-emerald-50 border border-emerald-300 px-3 py-1 rounded-full">
+                        Grosir &amp; Kemitraan
+                    </span>
+                    <h2 class="font-heading font-black text-3xl sm:text-4xl text-slate-900">
+                        Pasokan Kerupuk untuk Warung, Katering &amp; Reseller
+                    </h2>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        Punya warung makan, resto, usaha katering, atau ingin menjual kembali kerupuk di daerah Anda? Kami siap menyuplai kerupuk putih berkualitas dalam bentuk matang siap santap maupun mentah siap goreng dengan harga grosir yang ramah di kantong.
+                    </p>
+
+                    <div class="space-y-3 pt-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                                <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                            </div>
+                            <span class="text-xs sm:text-sm text-slate-700 font-medium">Bisa pesan per bal, kaleng, atau karungan mentah.</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                                <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                            </div>
+                            <span class="text-xs sm:text-sm text-slate-700 font-medium">Kualitas rasa dan kerenyahan terjamin konsisten.</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                                <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                            </div>
+                            <span class="text-xs sm:text-sm text-slate-700 font-medium">Bisa kirim rutin sesuai jadwal kebutuhan usaha Anda.</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-3">
+                        <button type="button"
+                                data-modal-open="faqModal"
+                                data-preset-keperluan="Grosir / Warung"
+                                class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-7 py-3.5 rounded-xl shadow-lg shadow-emerald-600/20 transition-all cursor-pointer">
+                            <i data-lucide="handshake" class="w-4 h-4"></i>
+                            <span>Hubungi Kemitraan via WhatsApp</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5">
+                    <form id="quickOrderForm" data-order-form class="bg-bluebrand-ice p-6 sm:p-8 rounded-3xl border border-blue-200 shadow-sm space-y-4">
+                        <input type="hidden" name="keperluan" value="Pesan Kerupuk">
+                        <div class="space-y-1">
+                            <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-blue-700 bg-blue-100 px-2.5 py-0.5 rounded-full">
+                                Pemesanan Cepat
+                            </span>
+                            <h3 class="font-heading font-black text-xl text-slate-900">Isi Pesanan &amp; Kirim ke WhatsApp</h3>
+                            <p class="text-xs text-slate-600">Lengkapi data di bawah ini, lalu klik tombol untuk langsung kirim pesan ke admin.</p>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div>
+                                <label for="quickNama" class="block text-xs font-semibold text-slate-700 mb-1">Nama Pemesan</label>
+                                <input id="quickNama" name="nama" type="text" required placeholder="Contoh: Budi Santoso"
+                                       class="w-full rounded-xl border border-blue-200 bg-white px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200 transition-all">
+                            </div>
+
+                            <div class="space-y-3">
+                                <div>
+                                    <span class="block text-xs font-semibold text-slate-700 mb-1">Ukuran</span>
+                                    <div class="grid grid-cols-3 gap-1.5">
+                                        <label class="cursor-pointer">
+                                            <input type="radio" name="ukuran" value="Besar" checked class="sr-only peer">
+                                            <span class="block text-center rounded-xl border border-blue-200 bg-white py-2 text-xs font-semibold text-slate-600 peer-checked:border-blue-500 peer-checked:bg-blue-500 peer-checked:text-white transition-all">
+                                                Besar
+                                            </span>
+                                        </label>
+                                        <label class="cursor-pointer">
+                                            <input type="radio" name="ukuran" value="Sedang" class="sr-only peer">
+                                            <span class="block text-center rounded-xl border border-blue-200 bg-white py-2 text-xs font-semibold text-slate-600 peer-checked:border-blue-500 peer-checked:bg-blue-500 peer-checked:text-white transition-all">
+                                                Sedang
+                                            </span>
+                                        </label>
+                                        <label class="cursor-pointer">
+                                            <input type="radio" name="ukuran" value="Kecil" class="sr-only peer">
+                                            <span class="block text-center rounded-xl border border-blue-200 bg-white py-2 text-xs font-semibold text-slate-600 peer-checked:border-blue-500 peer-checked:bg-blue-500 peer-checked:text-white transition-all">
+                                                Kecil
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <span class="block text-xs font-semibold text-slate-700 mb-1">Kondisi</span>
+                                    <div class="grid grid-cols-2 gap-1.5">
+                                        <label class="cursor-pointer">
+                                            <input type="radio" name="kondisi" value="Matang" checked class="sr-only peer">
+                                            <span class="block text-center rounded-xl border border-blue-200 bg-white py-2 text-xs font-semibold text-slate-600 peer-checked:border-emerald-600 peer-checked:bg-emerald-600 peer-checked:text-white transition-all">
+                                                Matang
+                                            </span>
+                                        </label>
+                                        <label class="cursor-pointer">
+                                            <input type="radio" name="kondisi" value="Mentah" class="sr-only peer">
+                                            <span class="block text-center rounded-xl border border-blue-200 bg-white py-2 text-xs font-semibold text-slate-600 peer-checked:border-emerald-600 peer-checked:bg-emerald-600 peer-checked:text-white transition-all">
+                                                Mentah
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="quickJumlah" class="block text-xs font-semibold text-slate-700 mb-1">Jumlah Pesanan</label>
+                                <div class="flex items-stretch gap-2">
+                                    <input id="quickJumlah" name="jumlah" type="number" inputmode="numeric" min="1" step="1" value="1" required placeholder="0"
+                                           class="w-24 shrink-0 rounded-xl border border-blue-200 bg-white px-3.5 py-2.5 text-xs sm:text-sm text-center font-semibold text-slate-800 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200 transition-all">
+                                    <div class="flex flex-1 gap-2">
+                                        <label class="cursor-pointer flex-1">
+                                <input type="radio" name="satuan" value="Bal" checked class="sr-only peer">
+                                <span class="flex h-full items-center justify-center rounded-xl border border-blue-200 bg-white px-3 py-2.5 text-xs sm:text-sm font-semibold text-slate-600 peer-checked:border-blue-500 peer-checked:bg-blue-500 peer-checked:text-white transition-all">Bal</span>
+                            </label>
+                                        <label class="cursor-pointer flex-1">
+                                <input type="radio" name="satuan" value="Bungkus" class="sr-only peer">
+                                <span class="flex h-full items-center justify-center rounded-xl border border-blue-200 bg-white px-3 py-2.5 text-xs sm:text-sm font-semibold text-slate-600 peer-checked:border-blue-500 peer-checked:bg-blue-500 peer-checked:text-white transition-all">Bungkus</span>
+                            </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="quickAlamat" class="block text-xs font-semibold text-slate-700 mb-1">Alamat Pengiriman</label>
+                                <input id="quickAlamat" name="alamat" type="text" required placeholder="Contoh: Jl. Merdeka No. 10, Bandung"
+                                       class="w-full rounded-xl border border-blue-200 bg-white px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200 transition-all">
+                            </div>
+                        </div>
+
+                        <button type="submit"
+                                class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-blue-500 to-sky-500 hover:from-blue-600 hover:to-sky-600 text-white font-bold text-sm py-3 rounded-xl shadow-md transition-all cursor-pointer">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            <span>Kirim Pesanan ke WhatsApp</span>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips Menggoreng Kerupuk Mentah -->
+    <section id="tips" class="py-16 bg-bluebrand-ice">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl p-8 border border-blue-200 shadow-xs">
+                <div class="text-center max-w-xl mx-auto mb-8 space-y-1">
+                    <span class="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-100 px-3 py-1 rounded-full">
+                        Tips Praktis
+                    </span>
+                    <h3 class="font-heading font-black text-2xl text-slate-900 mt-2">
+                        Cara Menggoreng Kerupuk Mentah Agar Mekar Sempurna
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-600">Untuk Anda yang membeli kerupuk versi mentah:</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="p-4 rounded-2xl bg-blue-50/60 border border-blue-100 shadow-sm">
+                        <div class="overflow-hidden rounded-2xl border border-blue-200 bg-blue-100">
+                            <img
+                                class="video-tutorial-frame"
+                                src="assets/nyalakan-kompor.gif"
+                                alt="Tutorial menyalakan kompor untuk menggoreng kerupuk"
+                                loading="lazy" />
+                        </div>
+                        <div class="mt-4 flex items-center gap-3">
+                            <div class="w-8 h-8 shrink-0 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center">1</div>
+                            <h4 class="font-bold text-sm text-slate-900">Nyalakan Kompor</h4>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-blue-50/60 border border-blue-100 shadow-sm">
+                        <div class="overflow-hidden rounded-2xl border border-blue-200 bg-blue-100">
+                            <img
+                                class="video-tutorial-frame"
+                                src="assets/panaskan-minyak.gif"
+                                alt="Tutorial memanaskan minyak untuk menggoreng kerupuk"
+                                loading="lazy" />
+                        </div>
+                        <div class="mt-4 flex items-center gap-3">
+                            <div class="w-8 h-8 shrink-0 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center">2</div>
+                            <h4 class="font-bold text-sm text-slate-900">Panaskan Minyak</h4>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-blue-50/60 border border-blue-100 shadow-sm">
+                        <div class="overflow-hidden rounded-2xl border border-blue-200 bg-blue-100">
+                            <img
+                                class="video-tutorial-frame"
+                                src="assets/masukkan-kerupuk.gif"
+                                alt="Tutorial memasukkan kerupuk ke minyak panas"
+                                loading="lazy" />
+                        </div>
+                        <div class="mt-4 flex items-center gap-3">
+                            <div class="w-8 h-8 shrink-0 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center">3</div>
+                            <h4 class="font-bold text-sm text-slate-900">Masukkan Kerupuk</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-16 sm:py-20 bg-white border-t border-blue-100">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center space-y-2 mb-10">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-blue-700 bg-blue-100 px-3 py-1 rounded-full">
+                    Tanya Jawab
+                </span>
+                <h2 class="font-heading font-black text-3xl text-slate-900">
+                    Pertanyaan Seputar Produk
+                </h2>
+            </div>
+
+            <div class="space-y-3">
+                <!-- FAQ 1 -->
+                <div data-faq-item class="group border border-blue-200/80 rounded-2xl overflow-hidden bg-bluebrand-ice/50 transition-all duration-300 data-[open=true]:bg-white data-[open=true]:border-blue-400 data-[open=true]:shadow-md data-[open=true]:shadow-blue-500/10">
+                    <button type="button" data-faq-toggle="1" aria-expanded="false" aria-controls="faqContent-1" class="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-4 font-heading font-bold text-slate-900 text-sm sm:text-base hover:text-blue-600 transition-colors cursor-pointer">
+                        <span>Apa bedanya varian kerupuk besar, sedang, dan kecil?</span>
+                        <i data-lucide="chevron-down" id="faqIcon-1" class="w-5 h-5 shrink-0 transition-transform duration-300 text-slate-500"></i>
+                    </button>
+                    <div id="faqContent-1" role="region" class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out">
+                        <div class="overflow-hidden">
+                            <div class="px-5 pb-5 pt-3 mx-0 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-blue-100 space-y-3">
+                                Ketiganya menggunakan adonan kerupuk putih yang sama gurih dan renyahnya. Bedanya pada ukuran fisik: varian besar cocok untuk kerupuk kaleng warung/meja makan, varian sedang pas untuk pendamping lauk harian atau prasmanan, sedangkan varian kecil pas sekali suap sebagai taburan soto atau camilan ringan.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div data-faq-item class="group border border-blue-200/80 rounded-2xl overflow-hidden bg-bluebrand-ice/50 transition-all duration-300 data-[open=true]:bg-white data-[open=true]:border-blue-400 data-[open=true]:shadow-md data-[open=true]:shadow-blue-500/10">
+                    <button type="button" data-faq-toggle="2" aria-expanded="false" aria-controls="faqContent-2" class="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-4 font-heading font-bold text-slate-900 text-sm sm:text-base hover:text-blue-600 transition-colors cursor-pointer">
+                        <span>Apakah kerupuk matang dikemas dengan aman?</span>
+                        <i data-lucide="chevron-down" id="faqIcon-2" class="w-5 h-5 shrink-0 transition-transform duration-300 text-slate-500"></i>
+                    </button>
+                    <div id="faqContent-2" role="region" class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out">
+                        <div class="overflow-hidden">
+                            <div class="px-5 pb-5 pt-3 mx-0 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-blue-100 space-y-3">
+                                Ya, kerupuk matang dikemas dalam plastik kedap udara dan dipacking rapi untuk menjaga kerenyahannya dan meminimalkan risiko remuk saat pengantaran.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div data-faq-item class="group border border-blue-200/80 rounded-2xl overflow-hidden bg-bluebrand-ice/50 transition-all duration-300 data-[open=true]:bg-white data-[open=true]:border-blue-400 data-[open=true]:shadow-md data-[open=true]:shadow-blue-500/10">
+                    <button type="button" data-faq-toggle="3" aria-expanded="false" aria-controls="faqContent-3" class="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-4 font-heading font-bold text-slate-900 text-sm sm:text-base hover:text-blue-600 transition-colors cursor-pointer">
+                        <span>Bagaimana cara mengetahui info harga dan ongkos kirim?</span>
+                        <i data-lucide="chevron-down" id="faqIcon-3" class="w-5 h-5 shrink-0 transition-transform duration-300 text-slate-500"></i>
+                    </button>
+                    <div id="faqContent-3" role="region" class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out">
+                        <div class="overflow-hidden">
+                            <div class="px-5 pb-5 pt-3 mx-0 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-blue-100 space-y-3">
+                                <p>
+                                    Silakan hubungi WhatsApp kami langsung atau isi detail pesanan Anda melalui form cepat kami agar admin langsung memberikan rincian harga terbaik dan ongkos kirim.
+                                </p>
+                                <button type="button" data-modal-open="faqModal" data-preset-keperluan="Tanya Harga & Ongkir" class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 hover:text-blue-800 bg-blue-100 hover:bg-blue-200/80 px-3 py-1.5 rounded-lg transition-colors cursor-pointer">
+                                    <i data-lucide="message-square-plus" class="w-3.5 h-3.5"></i>
+                                    <span>Tanya Harga &amp; Isi Pesanan</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Trigger Card in FAQ Section -->
+            <div class="mt-8 p-5 sm:p-6 rounded-2xl bg-bluebrand-ice border border-blue-200 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xs">
+                <div class="text-center sm:text-left space-y-1">
+                    <h3 class="font-heading font-bold text-base sm:text-lg text-slate-900">Masih Ada Pertanyaan atau Siap Memesan?</h3>
+                    <p class="text-xs sm:text-sm text-slate-600">Isi detail kebutuhan Anda di sini agar pesan langsung siap dikirim ke WhatsApp admin.</p>
+                </div>
+                <button type="button" data-modal-open="faqModal" data-preset-keperluan="Tanya Harga & Ongkir" class="shrink-0 inline-flex items-center gap-2 bg-gradient-to-r from-blue-500 to-sky-500 hover:from-blue-600 hover:to-sky-600 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-md transition-all cursor-pointer">
+                    <i data-lucide="message-square-plus" class="w-4 h-4"></i>
+                    <span>Tanya &amp; Pesan Sekarang</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ & Order Modal -->
+    <div id="faqModal" role="dialog" aria-modal="true" aria-labelledby="faqModalTitle" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
+        <div class="relative w-full max-w-lg rounded-3xl bg-white border border-blue-200 shadow-2xl overflow-hidden animate-modal-in">
+            <!-- Modal Header -->
+            <div class="bg-gradient-to-r from-blue-500 via-sky-500 to-blue-600 px-6 py-5 text-white flex items-start justify-between gap-4">
+                <div>
+                    <span class="inline-block text-[11px] font-bold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full mb-1.5">
+                        Tanya &amp; Pemesanan
+                    </span>
+                    <h3 id="faqModalTitle" class="font-heading font-black text-xl leading-snug">
+                        Detail Pemesanan WhatsApp
+                    </h3>
+                </div>
+                <button type="button" data-modal-close aria-label="Tutup modal" class="p-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white transition-colors cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body Form -->
+            <form id="faqOrderForm" data-order-form class="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+                <div>
+                    <span class="block text-xs font-bold text-slate-700 mb-1.5">Keperluan</span>
+                    <div class="grid grid-cols-3 gap-2">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="keperluan" value="Tanya Harga & Ongkir" checked class="sr-only peer">
+                            <span class="block text-center rounded-xl border border-slate-200 bg-slate-50 px-2 py-2 text-[11px] sm:text-xs font-semibold text-slate-700 peer-checked:border-blue-500 peer-checked:bg-blue-50 peer-checked:text-blue-900 peer-checked:font-bold transition-all">
+                                Tanya Harga
+                            </span>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="keperluan" value="Pesan Kerupuk" class="sr-only peer">
+                            <span class="block text-center rounded-xl border border-slate-200 bg-slate-50 px-2 py-2 text-[11px] sm:text-xs font-semibold text-slate-700 peer-checked:border-blue-500 peer-checked:bg-blue-50 peer-checked:text-blue-900 peer-checked:font-bold transition-all">
+                                Pesan Kerupuk
+                            </span>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="keperluan" value="Grosir / Warung" class="sr-only peer">
+                            <span class="block text-center rounded-xl border border-slate-200 bg-slate-50 px-2 py-2 text-[11px] sm:text-xs font-semibold text-slate-700 peer-checked:border-blue-500 peer-checked:bg-blue-50 peer-checked:text-blue-900 peer-checked:font-bold transition-all">
+                                Grosir / Warung
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="modalNama" class="block text-xs font-bold text-slate-700 mb-1">Nama Anda</label>
+                    <input id="modalNama" name="nama" type="text" required placeholder="Contoh: Ibu Sari / Warung Maju"
+                           class="w-full rounded-xl border border-slate-200 bg-bluebrand-ice/50 px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-200 transition-all">
+                </div>
+
+                <div class="space-y-3">
+                    <div>
+                        <span class="block text-xs font-bold text-slate-700 mb-1">Ukuran Kerupuk</span>
+                        <div class="grid grid-cols-3 gap-2">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="ukuran" value="Besar" checked class="sr-only peer">
+                                <span class="block text-center rounded-xl border border-slate-200 bg-slate-50 py-2 text-xs font-semibold text-slate-600 peer-checked:border-blue-500 peer-checked:bg-blue-500 peer-checked:text-white transition-all">
+                                    Besar
+                                </span>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="ukuran" value="Sedang" class="sr-only peer">
+                                <span class="block text-center rounded-xl border border-slate-200 bg-slate-50 py-2 text-xs font-semibold text-slate-600 peer-checked:border-blue-500 peer-checked:bg-blue-500 peer-checked:text-white transition-all">
+                                    Sedang
+                                </span>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="ukuran" value="Kecil" class="sr-only peer">
+                                <span class="block text-center rounded-xl border border-slate-200 bg-slate-50 py-2 text-xs font-semibold text-slate-600 peer-checked:border-blue-500 peer-checked:bg-blue-500 peer-checked:text-white transition-all">
+                                    Kecil
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <span class="block text-xs font-bold text-slate-700 mb-1">Kondisi</span>
+                        <div class="grid grid-cols-2 gap-2">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="kondisi" value="Matang" checked class="sr-only peer">
+                                <span class="block text-center rounded-xl border border-slate-200 bg-slate-50 py-2 text-xs font-semibold text-slate-600 peer-checked:border-emerald-600 peer-checked:bg-emerald-600 peer-checked:text-white transition-all">
+                                    Matang
+                                </span>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="kondisi" value="Mentah" class="sr-only peer">
+                                <span class="block text-center rounded-xl border border-slate-200 bg-slate-50 py-2 text-xs font-semibold text-slate-600 peer-checked:border-emerald-600 peer-checked:bg-emerald-600 peer-checked:text-white transition-all">
+                                    Mentah
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="modalJumlah" class="block text-xs font-bold text-slate-700 mb-1">Jumlah Pesanan</label>
+                        <div class="flex items-stretch gap-2">
+                            <input id="modalJumlah" name="jumlah" type="number" inputmode="numeric" min="1" step="1" value="1" required placeholder="0"
+                                   class="w-24 shrink-0 rounded-xl border border-slate-200 bg-bluebrand-ice/50 px-3.5 py-2.5 text-xs sm:text-sm text-center font-semibold text-slate-800 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200 transition-all">
+                            <div class="flex flex-1 gap-2">
+                                <label class="cursor-pointer flex-1">
+                        <input type="radio" name="satuan" value="Bal" checked class="sr-only peer">
+                        <span class="flex h-full items-center justify-center rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs sm:text-sm font-semibold text-slate-600 peer-checked:border-blue-500 peer-checked:bg-blue-500 peer-checked:text-white transition-all">Bal</span>
+                    </label>
+                                <label class="cursor-pointer flex-1">
+                        <input type="radio" name="satuan" value="Bungkus" class="sr-only peer">
+                        <span class="flex h-full items-center justify-center rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs sm:text-sm font-semibold text-slate-600 peer-checked:border-blue-500 peer-checked:bg-blue-500 peer-checked:text-white transition-all">Bungkus</span>
+                    </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="modalAlamat" class="block text-xs font-bold text-slate-700 mb-1">Kota / Alamat</label>
+                        <input id="modalAlamat" name="alamat" type="text" required placeholder="Contoh: Bandung"
+                               class="w-full rounded-xl border border-slate-200 bg-bluebrand-ice/50 px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-200 transition-all">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="modalCatatan" class="block text-xs font-bold text-slate-700 mb-1">Pertanyaan / Catatan (Opsional)</label>
+                    <textarea id="modalCatatan" name="catatan" rows="2" placeholder="Contoh: Mau tanya ongkir atau jadwal kirim rutin..."
+                              class="w-full rounded-xl border border-slate-200 bg-bluebrand-ice/50 px-3.5 py-2 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-200 transition-all resize-none"></textarea>
+                </div>
+
+                <!-- Modal Actions -->
+                <div class="flex flex-col sm:flex-row items-center gap-3 pt-2">
+                    <button type="submit"
+                            class="w-full flex-1 inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-3 px-5 rounded-xl shadow-md transition-colors cursor-pointer">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>Kirim ke WhatsApp</span>
+                    </button>
+                    <button type="button" data-modal-close class="w-full sm:w-auto px-5 py-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-sm transition-colors cursor-pointer">
+                        Tutup
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="kontak" class="bg-slate-950 text-slate-300 pt-12 pb-8 border-t-4 border-blue-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-slate-800">
+                
+                <div class="md:col-span-6 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-500 to-sky-500 flex items-center justify-center text-white shadow">
+                            <i data-lucide="sparkles" class="w-5 h-5"></i>
+                        </div>
+                        <span class="font-heading font-black text-xl text-white tracking-tight">EKA SARI</span>
+                    </div>
+                    <p class="text-slate-400 text-xs sm:text-sm max-w-md leading-relaxed">
+                        Produsen kerupuk putih berkualitas. Renyah gurih mekar sempurna, tersedia dalam ukuran besar, sedang, dan kecil (mentah &amp; matang).
+                    </p>
+                </div>
+
+                <div class="md:col-span-6 space-y-3 md:text-right">
+                    <h4 class="font-heading font-bold text-white text-sm uppercase tracking-wider">Hubungi &amp; Pemesanan</h4>
+                    <p class="text-xs sm:text-sm text-slate-400">
+                        WhatsApp: <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="text-blue-400 font-bold hover:underline">0812-3456-7890</a>
+                    </p>
+                    <p class="text-xs text-slate-500">
+                        Melayani pesanan harian, warung, katering, dan reseller.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-3">
+                <p>&copy; 2026 Kerupuk Eka Sari. Seluruh Hak Cipta Dilindungi.</p>
+                <p>Kerupuk Putih Renyah &amp; Gurih</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <div class="fixed bottom-6 right-6 z-40">
+        <a href="https://wa.me/6281234567890?text=Halo%20Admin%20Kerupuk%20Eka%20Sari%2C%20saya%20ingin%20bertanya%20seputar%20pemesanan%20kerupuk." 
+           target="_blank" 
+           rel="noopener noreferrer" 
+           aria-label="Chat WhatsApp Kerupuk Eka Sari"
+           class="w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white flex items-center justify-center shadow-lg shadow-emerald-600/30 hover:scale-105 transition-all">
+            <i data-lucide="message-circle" class="w-7 h-7"></i>
+        </a>
+    </div>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
